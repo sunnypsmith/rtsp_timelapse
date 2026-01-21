@@ -1,0 +1,41 @@
+# Copy to config.yaml and edit (config.yaml is gitignored because it may contain credentials)
+output_dir: ./captures
+
+# Capture loop interval. Each cycle captures one frame from each camera.
+interval_seconds: 30
+
+# Optional: add a small random delay to avoid all cameras hitting at once
+jitter_seconds: 0
+
+# Folder + filename formats (Python strftime)
+subdir_format: "%Y-%m-%d"
+filename_format: "%Y%m%d_%H%M%S"
+
+# Optional: overlay a timestamp onto each saved JPEG (bottom-right)
+timestamp_overlay: true
+timestamp_format: "%Y-%m-%d %H:%M:%S %Z"
+timestamp_font_size: 28
+timestamp_margin_px: 16
+
+# Optional: overlay a label in the lower-left
+location_overlay: true
+location_text: "Lynchburg, Virginia"
+
+cameras:
+  # HTTP snapshot example (many NVRs/IPCams expose a still JPEG URL)
+  - name: driveway
+    type: http
+    url: "http://USER:PASS@192.168.1.50/cgi-bin/snapshot.cgi"
+    timeout_seconds: 10
+    verify_tls: true
+    headers: {}
+
+  # RTSP example (uses ffmpeg to extract a single frame)
+  - name: backyard
+    type: rtsp
+    url: "rtsp://USER:PASS@192.168.1.60:554/stream1"
+    timeout_seconds: 15
+    transport: tcp  # tcp|udp
+    ffmpeg_input_args: []
+    ffmpeg_output_args: []
+

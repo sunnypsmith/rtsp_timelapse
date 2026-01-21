@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Local config (may contain credentials)
+config.yaml
+
+# Captured images / videos
+captures/
+output/
+videos/
+
