@@ -13,7 +13,8 @@ filename_format: "%Y%m%d_%H%M%S"
 
 # Optional: overlay a timestamp onto each saved JPEG (bottom-right)
 timestamp_overlay: true
-timestamp_format: "%Y-%m-%d %H:%M:%S %Z"
+# Python strftime: include 3-letter weekday with %a (e.g. Mon/Tue/Wed)
+timestamp_format: "%a %Y-%m-%d %H:%M:%S %Z"
 timestamp_font_size: 28
 timestamp_margin_px: 16
 

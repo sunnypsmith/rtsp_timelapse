@@ -87,7 +87,7 @@ Enable overlays in `config.yaml`:
 
 ```yaml
 timestamp_overlay: true
-timestamp_format: "%m-%d-%Y %H:%M %Z"
+timestamp_format: "%a %m-%d-%Y %H:%M %Z"
 timestamp_font_size: 28
 timestamp_margin_px: 16
 
